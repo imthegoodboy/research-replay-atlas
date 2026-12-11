@@ -334,3 +334,68 @@ export function ActionReplay() {
     </figure>
   );
 }
+
+const RAIL_SECTIONS = [
+  { id: "top", label: "Overview" },
+  { id: "what-the-model-sees", label: "What the model sees" },
+  { id: "training", label: "Training" },
+  { id: "results", label: "Results" },
+  { id: "new-workflows", label: "New workflows" },
+  { id: "reproduce", label: "Reproduce" },
+  { id: "credits", label: "Third-party materials" },
+  { id: "platforms-used", label: "Platforms used" },
+];
+
+/** Quiet side rail of section dots plus a back-to-top button; keyboard: T toggles theme. */
+export function SectionRail() {
+  const [active, setActive] = useState("top");
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const els = RAIL_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => observer.observe(el));
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        document.querySelector<HTMLButtonElement>(".theme-toggle")?.click();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+  return (
+    <>
+      <nav className="section-rail" aria-label="Sections">
+        {RAIL_SECTIONS.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="section-rail-dot"
+            data-active={active === s.id}
+            aria-current={active === s.id ? "true" : undefined}
+          >
+            <span className="section-rail-label">{s.label}</span>
+          </a>
+        ))}
+      </nav>
+      <a href="#top" className="floating-top" data-visible={showTop} aria-label="Back to top">
+        ↑
+      </a>
+    </>
+  );
+}

@@ -1753,3 +1753,100 @@ html,
   background: color-mix(in oklab, var(--code-fg) 12%, transparent);
   color: var(--code-fg);
 }
+
+/* Section rail + back to top */
+.section-rail {
+  position: fixed;
+  right: 1.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.section-rail-dot {
+  position: relative;
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--publication-rule);
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+.section-rail-dot:hover,
+.section-rail-dot:focus-visible {
+  transform: scale(1.4);
+  background: var(--primary);
+}
+.section-rail-dot[data-active="true"] {
+  background: var(--primary);
+  transform: scale(1.5);
+}
+.section-rail-label {
+  position: absolute;
+  right: 1.3rem;
+  top: 50%;
+  transform: translate(0.4rem, -50%);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: var(--foreground);
+  color: var(--background);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.section-rail-dot:hover .section-rail-label,
+.section-rail-dot:focus-visible .section-rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.floating-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--publication-rule);
+  background: var(--publication-white);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.floating-top[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.floating-top:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+@media (max-width: 1100px) {
+  .section-rail {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-rail-dot,
+  .section-rail-label,
+  .floating-top {
+    transition: none;
+  }
+}

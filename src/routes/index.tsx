@@ -8,6 +8,7 @@ import {
   BenchmarkChart,
   CountUp,
   ScrollProgress,
+  SectionRail,
   ThemeToggle,
   useReveal,
 } from "@/components/webhands/interactive";
@@ -114,6 +115,7 @@ done`;
     <div className="publication-page">
       <ScrollProgress />
       <ThemeToggle />
+      <SectionRail />
 
       <main id="top" className="publication-frame">
         <section className="opening-section" aria-labelledby="page-title">
@@ -224,7 +226,7 @@ done`;
           </p>
         </section>
 
-        <section data-reveal className="article-section">
+        <section data-reveal className="article-section" id="training">
           <div className="prose">
             <p className="section-index">02 / Training</p>
             <h2>Training</h2>
@@ -685,7 +687,7 @@ done`;
           </p>
         </section>
 
-        <section data-reveal className="article-section">
+        <section data-reveal className="article-section" id="credits">
           <div className="prose">
             <p className="section-index">06 / Credits</p>
             <h2>Third-party materials</h2>
