@@ -82,7 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Research results and reproduction notes for WebHands." },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "WebHands — Browser-use research writeup" },
-      { property: "og:description", content: "Research results and reproduction notes for WebHands." },
+      {
+        property: "og:description",
+        content: "Research results and reproduction notes for WebHands.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
