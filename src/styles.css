@@ -1453,3 +1453,303 @@ html,
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Colourful code ---------- */
+:root {
+  --code-bg: oklch(0.2 0.025 265);
+  --code-fg: oklch(0.9 0.01 260);
+  --code-ln: oklch(0.5 0.02 260);
+  --tok-cmd: oklch(0.82 0.14 200);
+  --tok-str: oklch(0.82 0.15 140);
+  --tok-var: oklch(0.8 0.15 320);
+  --tok-flag: oklch(0.82 0.13 75);
+  --tok-env: oklch(0.78 0.14 30);
+  --tok-kw: oklch(0.75 0.17 290);
+  --tok-num: oklch(0.8 0.12 50);
+  --dot-stock: var(--publication-stock);
+}
+.code-block {
+  border-radius: 0.75rem;
+  background: var(--code-bg);
+  border-color: color-mix(in oklab, var(--code-bg) 70%, var(--primary));
+}
+.code-block .code-toolbar {
+  color: var(--code-fg);
+  border-bottom-color: color-mix(in oklab, var(--code-fg) 14%, transparent);
+}
+.code-block .code-toolbar > span::before {
+  content: "● ● ●  ";
+  letter-spacing: 0.1em;
+  background: linear-gradient(
+    90deg,
+    var(--tok-env) 0 33%,
+    var(--tok-flag) 33% 66%,
+    var(--tok-str) 66%
+  );
+  background-clip: text;
+  color: transparent;
+}
+.code-block pre,
+.bash-pre {
+  color: var(--code-fg);
+  background: var(--code-bg);
+}
+.code-line {
+  display: inline;
+}
+.code-ln {
+  display: inline-block;
+  width: 2.2em;
+  margin-right: 0.9em;
+  color: var(--code-ln);
+  text-align: right;
+  user-select: none;
+}
+.tok-cmd {
+  color: var(--tok-cmd);
+  font-weight: 600;
+}
+.tok-str {
+  color: var(--tok-str);
+}
+.tok-var {
+  color: var(--tok-var);
+}
+.tok-flag {
+  color: var(--tok-flag);
+}
+.tok-env {
+  color: var(--tok-env);
+}
+.tok-kw {
+  color: var(--tok-kw);
+  font-style: italic;
+}
+.tok-num {
+  color: var(--tok-num);
+}
+.tok-cont {
+  color: var(--code-ln);
+}
+
+/* ---------- Demo ---------- */
+.demo {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--publication-rule);
+  border-radius: 0.75rem;
+  background: var(--publication-white);
+}
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.demo-head > div {
+  display: grid;
+  gap: 0.2rem;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.demo-panel {
+  padding: 1rem;
+  border: 1px solid var(--publication-rule);
+  border-radius: 0.6rem;
+  background: var(--publication-paper);
+}
+.demo-terminal {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-color: transparent;
+}
+.demo-panel-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+.demo-goal {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+}
+.demo-tree,
+.demo-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.demo-root {
+  padding: 0.25rem 0;
+  color: var(--muted-foreground);
+}
+.demo-node {
+  width: 100%;
+  margin: 0.15rem 0 0.15rem 1rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease;
+  max-width: calc(100% - 1rem);
+}
+.demo-node:hover:not(:disabled) {
+  transform: translateX(4px);
+  border-color: var(--tok-cmd);
+}
+.demo-node:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.demo-node:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.demo-hint,
+.demo-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+.demo-terminal .demo-note {
+  color: var(--tok-str);
+}
+.demo-history {
+  min-height: 7rem;
+}
+.demo-action {
+  padding: 0.2rem 0;
+  animation: rise-in 280ms ease both;
+}
+.demo-empty {
+  color: var(--code-ln);
+}
+.demo-send {
+  margin-top: 0.8rem;
+  color: var(--code-fg);
+  border-color: color-mix(in oklab, var(--code-fg) 25%, transparent);
+}
+.demo-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- Dumbbell comparisons ---------- */
+.dumbbells {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dumbbell-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 0.7rem 0.5rem;
+  border-radius: 0.5rem;
+  animation: rise-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.dumbbell-row:hover {
+  background: var(--publication-blue-soft);
+}
+.dumbbell-track {
+  position: relative;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--publication-grid);
+}
+.dumbbell-span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: color-mix(in oklab, var(--primary) 45%, transparent);
+  animation: grow-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: left;
+}
+.dumbbell-dot {
+  position: absolute;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--publication-white);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  transition: left 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: pop-in 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.dot-stock {
+  background: var(--publication-stock);
+}
+.dot-ours {
+  background: var(--primary);
+  animation-delay: 150ms;
+}
+.dumbbell-nums {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.num-stock {
+  color: var(--publication-stock);
+}
+.num-ours {
+  color: var(--primary);
+  font-weight: 600;
+}
+.bench-delta.is-even {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+@keyframes grow-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .dumbbell-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dumbbell-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .demo,
+  .bench-chart {
+    padding: 1rem;
+  }
+}
+.code-block .copy-control {
+  background: transparent;
+  color: var(--code-fg);
+  border-color: color-mix(in oklab, var(--code-fg) 25%, transparent);
+}
+.code-block .copy-control:hover {
+  background: color-mix(in oklab, var(--code-fg) 12%, transparent);
+  color: var(--code-fg);
+}

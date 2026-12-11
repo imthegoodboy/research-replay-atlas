@@ -11,6 +11,7 @@ import {
   ThemeToggle,
   useReveal,
 } from "@/components/webhands/interactive";
+import { BashCode, CompareExplorer, ModelViewDemo } from "@/components/webhands/extras";
 
 const replayUrl = "https://nikkuisgoodboy-webhands-report.static.hf.space/#replay";
 
@@ -197,6 +198,10 @@ done`;
                 Agent and evaluation code
               </ExternalLink>
             </p>
+          </div>
+
+          <div className="wide-block">
+            <ModelViewDemo />
           </div>
 
           <div className="prose subsection-heading">
@@ -516,6 +521,10 @@ done`;
             </p>
           </div>
           <div className="wide-block">
+            <CompareExplorer />
+          </div>
+
+          <div className="wide-block">
             <div
               className="table-scroll"
               role="region"
@@ -626,9 +635,7 @@ done`;
                 onCopy={() => void copyCode("evaluation", evaluationCommand)}
               />
             </div>
-            <pre>
-              <code>{evaluationCommand}</code>
-            </pre>
+            <BashCode code={evaluationCommand} />
           </div>
           <div className="prose">
             <p>
@@ -655,9 +662,7 @@ done`;
                 onCopy={() => void copyCode("training", trainingCommand)}
               />
             </div>
-            <pre>
-              <code>{trainingCommand}</code>
-            </pre>
+            <BashCode code={trainingCommand} />
           </div>
           <div className="prose">
             <p>
