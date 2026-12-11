@@ -32,3 +32,4 @@ use the editor.
 ## WebHands publication
 
 - Keep the public research writeup as a static page at `/`; its supplied content and artifact links do not require authentication or server persistence.
+- Interactive showcase pieces (theme toggle, reveal, charts, replay) live in src/components/webhands/interactive.tsx; content must render fully on the server and only animate after hydration.

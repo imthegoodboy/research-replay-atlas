@@ -3,6 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  ActionReplay,
+  BenchmarkChart,
+  CountUp,
+  ScrollProgress,
+  ThemeToggle,
+  useReveal,
+} from "@/components/webhands/interactive";
 
 const replayUrl = "https://nikkuisgoodboy-webhands-report.static.hf.space/#replay";
 
@@ -67,6 +75,7 @@ function CopyControl({
 function Index() {
   const [copiedBlock, setCopiedBlock] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
+  useReveal();
 
   const copyCode = async (block: string, value: string) => {
     try {
@@ -102,24 +111,8 @@ done`;
 
   return (
     <div className="publication-page">
-      <header className="publication-header">
-        <div className="publication-header-inner">
-          <a className="wordmark" href="#top" aria-label="WebHands, back to top">
-            <span className="wordmark-mark" aria-hidden="true">
-              W
-            </span>
-            <span>
-              WebHands <span className="wordmark-note">/ research writeup</span>
-            </span>
-          </a>
-          <nav className="section-nav" aria-label="Page sections">
-            <a href="#results">Results</a>
-            <a href="#new-workflows">New workflows</a>
-            <a href="#reproduce">Reproduce</a>
-            <a href="#platforms-used">Platforms used</a>
-          </nav>
-        </div>
-      </header>
+      <ScrollProgress />
+      <ThemeToggle />
 
       <main id="top" className="publication-frame">
         <section className="opening-section" aria-labelledby="page-title">
@@ -147,7 +140,9 @@ done`;
           <div className="opening-findings" aria-label="Headline findings">
             <article className="opening-finding">
               <p className="finding-label">73 simulated banking and email tasks</p>
-              <p className="finding-number">86.30%</p>
+              <p className="finding-number">
+                <CountUp value={86.3} decimals={2} suffix="%" />
+              </p>
               <p className="finding-detail">
                 WebHands completed the tasks, up from <strong>60.27%</strong> for stock gpt-oss-20b.
               </p>
@@ -187,7 +182,7 @@ done`;
           </a>
         </section>
 
-        <section className="article-section" id="what-the-model-sees">
+        <section data-reveal className="article-section" id="what-the-model-sees">
           <div className="prose">
             <p className="section-index">01 / Method</p>
             <h2>What the model sees</h2>
@@ -215,48 +210,7 @@ done`;
             </p>
           </div>
           <div className="wide-block">
-            <div
-              className="table-scroll"
-              role="region"
-              aria-label="Bill payment action comparison"
-              tabIndex={0}
-            >
-              <table className="research-table action-table">
-                <caption className="sr-only">
-                  Recorded action sequences and outcomes for a partial bill payment
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Model</th>
-                    <th scope="col">Recorded actions in order</th>
-                    <th scope="col">Outcome</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Stock gpt-oss-20b</th>
-                    <td>
-                      <code>
-                        click → click → fill → click → click → click → fill → click → click →
-                        report_infeasible
-                      </code>
-                    </td>
-                    <td>
-                      <span className="outcome outcome-failed">Failed</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">WebHands, step 380</th>
-                    <td>
-                      <code>click → click → fill → click → send_msg_to_user</code>
-                    </td>
-                    <td>
-                      <span className="outcome outcome-passed">Passed</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <ActionReplay />
           </div>
           <p className="wide-note">
             The viewer pairs both models on each of the 73 practice tasks. Select task ID{" "}
@@ -265,7 +219,7 @@ done`;
           </p>
         </section>
 
-        <section className="article-section">
+        <section data-reveal className="article-section">
           <div className="prose">
             <p className="section-index">02 / Training</p>
             <h2>Training</h2>
@@ -312,7 +266,7 @@ done`;
           </div>
         </section>
 
-        <section className="article-section" id="results">
+        <section data-reveal className="article-section" id="results">
           <div className="prose">
             <p className="section-index">03 / Evaluation</p>
             <h2>Results</h2>
@@ -328,7 +282,11 @@ done`;
             </p>
           </div>
 
-          <figure className="wide-block practice-chart" aria-labelledby="practice-chart-title">
+          <figure
+            data-reveal
+            className="wide-block practice-chart"
+            aria-labelledby="practice-chart-title"
+          >
             <figcaption id="practice-chart-title" className="chart-heading">
               <span>Practice-site completion</span>
               <span className="chart-unit">Full-task success · 0–100%</span>
@@ -390,6 +348,10 @@ done`;
               </div>
             </div>
           </figure>
+
+          <div className="wide-block">
+            <BenchmarkChart />
+          </div>
 
           <div className="wide-block">
             <div
@@ -481,7 +443,7 @@ done`;
           </div>
         </section>
 
-        <section className="article-section" id="new-workflows">
+        <section data-reveal className="article-section" id="new-workflows">
           <div className="prose">
             <p className="section-index">04 / Generalization</p>
             <h2>New workflows</h2>
@@ -636,7 +598,7 @@ done`;
           </div>
         </section>
 
-        <section className="article-section" id="reproduce">
+        <section data-reveal className="article-section" id="reproduce">
           <div className="prose">
             <p className="section-index">05 / Reproduction</p>
             <h2>Reproduce</h2>
@@ -718,7 +680,7 @@ done`;
           </p>
         </section>
 
-        <section className="article-section">
+        <section data-reveal className="article-section">
           <div className="prose">
             <p className="section-index">06 / Credits</p>
             <h2>Third-party materials</h2>
@@ -803,7 +765,7 @@ done`;
           </p>
         </section>
 
-        <section className="article-section" id="platforms-used">
+        <section data-reveal className="article-section" id="platforms-used">
           <div className="prose">
             <p className="section-index">07 / Acknowledgements</p>
             <h2>Platforms used</h2>
@@ -885,19 +847,11 @@ done`;
           </div>
         </section>
 
-        <footer className="publication-footer">
-          <a className="wordmark footer-wordmark" href="#top">
-            <span className="wordmark-mark" aria-hidden="true">
-              W
-            </span>
-            <span>
-              WebHands <span className="wordmark-note">/ research writeup</span>
-            </span>
-          </a>
+        <p className="page-end">
           <a className="back-to-top" href="#top">
-            Back to top <ArrowUpRight aria-hidden="true" size={14} />
+            Back to top ↑
           </a>
-        </footer>
+        </p>
       </main>
     </div>
   );
